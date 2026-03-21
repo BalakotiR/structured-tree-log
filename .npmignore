@@ -1,0 +1,7 @@
+# Source and tooling (package.json "files" is allowlist; this is extra safety)
+index.ts
+examples/
+tsconfig.json
+*.tsbuildinfo
+.git/
+.github/
