@@ -1,6 +1,6 @@
 # @bksystems/structured-tree-log
 
-Winston-style **structured logger** for Node (**ESM**). Each log emits a **header line**, a **JSON context** block, and an indented **history tree** from `child()` breadcrumbs. Optional **file** transport with size rotation.
+Winston-style **structured logger** for Node (**ESM + CommonJS**). Each log emits a **header line**, a **JSON context** block, and an indented **history tree** from `child()` breadcrumbs. Optional **file** transport with size rotation.
 
 ## Install
 
@@ -17,6 +17,12 @@ import createLogger, { LEVELS, structuredTreeLog } from "@bksystems/structured-t
 ```
 
 The default export is the same named export `createLogger`.
+
+### CommonJS
+
+```js
+const { createLogger, LEVELS, structuredTreeLog } = require("@bksystems/structured-tree-log");
+```
 
 ## Quick start
 

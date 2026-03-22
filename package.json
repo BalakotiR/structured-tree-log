@@ -1,28 +1,30 @@
 {
   "name": "@bksystems/structured-tree-log",
-  "version": "2.0.0",
-  "description": "Winston-style structured logger for Node (ESM) with hierarchical trace trees, history output, and optional rotated file transport.",
+  "version": "2.1.0",
+  "description": "Winston-style structured logger for Node (ESM/CJS) with hierarchical trace trees, history output, and optional rotated file transport.",
   "type": "module",
-  "main": "./dist/index.js",
+  "main": "./dist-cjs/index.js",
   "module": "./dist/index.js",
   "types": "./dist/index.d.ts",
   "exports": {
     ".": {
       "types": "./dist/index.d.ts",
       "import": "./dist/index.js",
+      "require": "./dist-cjs/index.js",
       "default": "./dist/index.js"
     }
   },
   "files": [
     "dist",
+    "dist-cjs",
     "README.md",
     "LICENSE",
     "CHANGELOG.md"
   ],
   "sideEffects": false,
   "scripts": {
-    "build": "tsc -p .",
-    "clean": "rm -rf dist",
+    "build": "npm run clean && tsc -p . && tsc -p tsconfig.cjs.json && node -e \"const fs=require('node:fs'); fs.mkdirSync('dist-cjs',{recursive:true}); fs.writeFileSync('dist-cjs/package.json','{\\\"type\\\":\\\"commonjs\\\"}\\n');\"",
+    "clean": "rm -rf dist dist-cjs",
     "verify": "npm run build && node examples/quickstart.mjs",
     "prepack": "npm run build"
   },
@@ -36,13 +38,16 @@
     "trace",
     "tree",
     "winston",
-    "esm"
+    "esm",
+    "cjs",
+    "commonjs"
   ],
   "license": "MIT",
   "publishConfig": {
     "access": "public"
   },
   "devDependencies": {
+    "@types/node": "^25.5.0",
     "typescript": "~5.4.5"
   }
 }
